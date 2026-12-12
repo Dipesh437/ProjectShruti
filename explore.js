@@ -54,9 +54,10 @@ function hall(initial=0){
  stage.innerHTML='<div id="salon"><div id="panels"><div class="marble"></div><div class="dome"></div>'+walls+'</div><div id="little">'+prince+'</div><div class="tip"></div><button id="outside" onclick="land()">Planet</button><div class="salonNav"><button aria-label="Look left">←</button><button>Other rooms</button><button aria-label="Look right">→</button></div><div class="extras" hidden>'+[5,4,6,7].map(id=>btn(rooms[id],'enterRoom('+id+')')).join('')+'</div></div>'
  const salon=$('#salon'),panels=$('#panels'),kid=$('#little'),nav=salon.querySelectorAll('.salonNav button')
  let pos=initial,goal=initial,start=null,dragged=false,busy=false,previous=performance.now(),speed=0
- let focal=0
+ let focal=0,swipe=1
  function layout(){
   const h=salon.clientHeight
+  swipe=Math.min(440,salon.clientWidth*.48)
   focal=Math.max(salon.clientWidth*.53,h*.55)
   panels.style.setProperty('--radius',focal+'px')
   panels.style.setProperty('--height',h+'px')
@@ -78,7 +79,7 @@ function hall(initial=0){
     goal+=speed*(1-decay)/6;speed*=decay
    }
    if(Math.abs(goal-pos)>.00001){
-    pos+=(goal-pos)*(1-Math.exp(-dt*8))
+    pos+=(goal-pos)*(1-Math.exp(-dt*17))
     show()
    }
   }
@@ -98,9 +99,9 @@ function hall(initial=0){
   const delta=start.x-e.clientX
   if(!dragged&&Math.abs(delta)<4)return
   if(!dragged){salon.setPointerCapture(e.pointerId);dragged=true}
-  const step=delta/(focal*Math.PI/2)
+  const step=delta/swipe
   const dt=Math.max(8,e.timeStamp-start.time)
-  speed=.55*speed+.45*Math.max(-2,Math.min(2,step*1000/dt))
+  speed=.55*speed+.45*Math.max(-4,Math.min(4,step*1000/dt))
   pos+=step;goal=pos;start.x=e.clientX;start.time=e.timeStamp
   show()
  }
@@ -114,7 +115,7 @@ function hall(initial=0){
   e.preventDefault()
   if(busy||start)return
   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
-  speed=0;goal+=Math.max(-.35,Math.min(.35,delta*(e.deltaMode===1?16:e.deltaMode===2?500:1)/Math.max(620,focal*1.1)))
+  speed=0;goal+=Math.max(-.6,Math.min(.6,delta*(e.deltaMode===1?16:e.deltaMode===2?500:1)/240))
  }
  nav[0].onclick=()=>turn(-1)
  nav[2].onclick=()=>turn(1)
