@@ -42,7 +42,7 @@ function land(){
  $('#craft').className='orbitShip'
 
 }
-const rooms=['Photo Room','Papa’s Letter','Rayan Library','Birthday Party','Music Room','Future Vault','Story Room','Art Room']
+const rooms=['Photo Room','Papa’s Letter','Rayan Library','Birthday Party']
 function enterRoom(i){
  if([0,1,2,3,5].includes(i)){openPage([7,2,11,5,0,3][i]);return}
  stage.innerHTML='<div class="emptyRoom" style="--h:'+i*36+'deg"><h2>'+rooms[i]+'</h2>'+prince+btn('Return to the hall','hall()',true)+'</div>'
@@ -51,7 +51,7 @@ function hall(initial=0){
  names[7]='Ryan’s Photo Room';names[2]='Papa’s Letter'
  const mod=n=>(n%4+4)%4
  const walls=rooms.slice(0,4).map((name,i)=>'<div class="parlor" style="--angle:'+(-90*i)+'deg;background-image:url(wing'+i+'.webp)"><button class="stairs" data-index="'+i+'"><span>'+name+'</span></button>'+'</div>').join('')
- stage.innerHTML='<div id="salon"><div id="panels"><div class="marble"></div><div class="dome"></div>'+walls+'</div><div id="little">'+prince+'</div><div class="tip"></div><button id="outside" onclick="land()">Planet</button><div class="salonNav"><button aria-label="Look left">←</button><button>Other rooms</button><button aria-label="Look right">→</button></div><div class="extras" hidden>'+[5,4,6,7].map(id=>btn(rooms[id],'enterRoom('+id+')')).join('')+'</div></div>'
+ stage.innerHTML='<div id="salon"><div id="panels"><div class="marble"></div><div class="dome"></div>'+walls+'</div><div id="little">'+prince+'</div><div class="tip"></div><button id="outside" onclick="land()">Planet</button><div class="salonNav"><button aria-label="Look left">←</button><button>Other rooms</button><button aria-label="Look right">→</button></div><div class="extras" hidden>'+rooms.map((name,id)=>'<button type="button" data-index="'+id+'">'+name+'</button>').join('')+'</div></div>'
  const salon=$('#salon'),panels=$('#panels'),kid=$('#little'),nav=salon.querySelectorAll('.salonNav button')
  let pos=initial,goal=initial,start=null,dragged=false,busy=false,previous=performance.now(),speed=0
  let focal=0,swipe=1
@@ -120,7 +120,7 @@ function hall(initial=0){
  nav[0].onclick=()=>turn(-1)
  nav[2].onclick=()=>turn(1)
  nav[1].onclick=()=>{const menu=salon.querySelector('.extras');menu.hidden=!menu.hidden}
- for(const el of salon.querySelectorAll('.stairs'))el.onclick=()=>climb(Number(el.dataset.index))
+ for(const el of salon.querySelectorAll('.stairs,.extras button'))el.onclick=()=>climb(Number(el.dataset.index))
  function keyboard(e){
   if(!salon.isConnected||busy){removeEventListener('keydown',keyboard);return}
   if(box.open||$('#keyNote')||e.repeat)return
@@ -130,7 +130,7 @@ function hall(initial=0){
  }
  addEventListener('keydown',keyboard)
  async function climb(index){
- if(index===1&&!busy){speed=0;goal=pos;showKeyMessage();return}
+ if(index===1&&!busy){speed=0;goal=pos;salon.querySelector('.extras').hidden=true;showKeyMessage();return}
  if(busy)return
  busy=true;salon.classList.add('busy');salon.querySelector('.extras').hidden=true;$('.tip').textContent=rooms[index]
  const startPos=pos,target=index+4*Math.round((pos-index)/4)
