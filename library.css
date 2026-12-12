@@ -1,0 +1,47 @@
+#library,#storybook{position:absolute;inset:0;text-align:center;background:linear-gradient(#130817a6,transparent 32%,transparent 69%,#100613bc),url(reading.webp) center/100% 100%}
+#library h2{padding:2svh 0 0;font-size:min(7svh,8vw);color:#fff3cc}
+.shelf,.desk{position:absolute;display:flex;justify-content:center;align-items:end;left:50%;transform:translateX(-50%);gap:min(1.6vw,2svh)}
+.shelf{top:14%;height:28%;padding:0 2vw 1svh;background:linear-gradient(#200d08,#61321d);border:1.2svh ridge #995127;box-shadow:0 1svh #48200e,0 2svh 2svh #100509b0,inset 0 0 3svh black;border-radius:10px}
+.shelf:after{content:'';position:absolute;bottom:-1.6svh;left:-4%;width:108%;height:1.8svh;background:linear-gradient(#fcc177,#93451b,#46190c);border-radius:5px}
+.desk{bottom:34%;left:54%;gap:4vw;perspective:850px}
+#library .tale{position:relative;flex-direction:column;gap:1svh;margin:0;width:min(13vw,17svh);height:min(20vw,22svh);padding:3px 4px 3px 8px;border-radius:5px 9px 9px 5px;background:linear-gradient(90deg,#0005,#fff3 4%,#0004 8%,transparent 12%,#fff1 70%,#0003),var(--ink);color:#fff2bc;border:1px solid #d6a863;outline:1px solid #ffdc8c99;outline-offset:-6px;font:bold min(1.75vw,2.7svh) Georgia;text-shadow:0 2px 3px #210e14;box-shadow:1px 3px #eedbb4,1px 5px var(--ink),0 8px 10px #180900ae}
+#library .tale span{font-size:min(5vw,7svh)}
+#library .desk .tale{transform:rotateX(22deg) rotate(-6deg)}
+#library .desk .tale:nth-child(2){transform:rotateX(22deg)}
+#library .desk .tale:last-child{transform:rotateX(22deg) rotate(6deg)}
+#library .tale:is(:hover,:focus-visible){transform:translateY(-6px) scale(1.06);outline:2px solid gold;filter:brightness(1.2)}
+.libfoot{position:absolute;bottom:3%;width:100%;font:italic min(3svh,5vw) Georgia;text-shadow:0 1px 5px black}
+.libfoot button,.turns button{background:#351b15ed;border-color:#deb070;margin:1svh 3px 0;padding:1.3svh 16px;font: min(2.6svh,4vw) Georgia}
+#storybook{background:#140a10bd;backdrop-filter:blur(6px);display:grid;place-content:center;gap:3svh}
+.paper{display:flex;width:min(90vw,105svh);height:60svh;border:7px solid var(--ink);border-radius:14px;box-shadow:0 7px #bba382,0 20px 50px #10050a;color:#55331f;font:clamp(17px,3vw,32px) Georgia;background:linear-gradient(90deg,#faf0cf,#fff9e6 44%,#c9b797 50%,#fff9e6 56%,#faf0cf)}
+.paper>div{flex:1;display:grid;place-content:center;padding:5%;overflow:auto}
+.paper h3,.paper p{font:inherit;color:inherit;margin:1em 0;line-height:1.4}
+.paper span{font-size:10svh}
+@media(max-aspect-ratio:1/1){
+ #library{background-size:140% 100%;background-position:22% center}
+ .shelf{width:98%;height:22%;padding:0 1vw 1svh;gap:1vw;top:20%}
+ #library .tale{width:17.5vw;height:min(17svh,31vw);font-size:3.1vw}
+ #library .tale span{font-size:8vw}
+ #library .desk .tale{width:24vw;height:min(19svh,36vw);font-size:4vw}
+ .paper{flex-direction:column;background:linear-gradient(#faf0cf,#fff9e6 44%,#c9b797 50%,#fff9e6 56%,#faf0cf)}
+ .paper h3{margin:0}
+}
+#storybook header{font: min(4svh,5vw) Georgia;color:#ffefba}
+#storybook .paper{touch-action:pan-y;user-select:none}
+#storybook .paper>div{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:3%;min-width:0;min-height:0}
+#storybook h3{margin:0 0 2svh;font:bold min(5vw,7svh) Georgia;color:var(--ink)}
+#storybook p{font: min(3.3vw,5svh) Georgia;margin:0 0 2svh;line-height:1.25}
+.pictures{display:grid;grid-template-columns:repeat(var(--cols),1fr);font-size:min(14svh,calc(34vw / var(--cols)),calc(35svh / var(--cols)))}
+.pictures span{font-size:inherit;line-height:1.3}
+#say{background:var(--ink);font:bold min(3svh,2.4vw) Arial;padding:1.5svh 3vw;margin:0}
+#say[hidden]{display:none}
+#storybook .turns{display:flex;justify-content:center;gap:1vw}
+#storybook .turns button{margin:0;padding:1.5svh 3vw}
+#storybook button:disabled{opacity:.42;cursor:default}
+@media(max-aspect-ratio:1/1){
+ #storybook h3{font-size:min(8vw,5svh);margin-bottom:1svh}
+ #storybook p{font-size:min(6vw,4svh)}
+ .pictures{font-size:min(10svh,calc(64vw / var(--cols)),calc(20svh / min(3,var(--cols))))}
+ #say{font-size:min(4vw,2.7svh);padding:1.4svh 6vw}
+}
+#storybook select{max-width:90%;padding:8px;font-size:16px}
