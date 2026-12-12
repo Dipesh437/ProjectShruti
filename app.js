@@ -11,58 +11,23 @@ function tone(f){
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.017,t+.025)
  g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.start(t);o.stop(t+1.12)
 }
-function fluteLoop(){
- const ctx=audio,bus=ctx.createGain(),now=ctx.currentTime
- soundBus=bus;bus.connect(ctx.destination)
- bus.gain.setValueAtTime(0,now);bus.gain.linearRampToValueAtTime(1,now+.65)
- const wave=ctx.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.118,.053,.015,.006]))
- const air=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),samples=air.getChannelData(0)
- for(let j=0;j<samples.length;j++)samples[j]=Math.random()*2-1
- const echo=ctx.createDelay(),wet=ctx.createGain()
- echo.delayTime.value=.31;wet.gain.value=.13;echo.connect(wet).connect(bus)
- const melody=[
- [67,2],[69,1],[71,2],[74,1],[71,3],[69,2],[0,1],
- [67,2],[64,1],[62,2],[64,1],[67,4],[0,2],
- [69,2],[71,1],[74,2],[76,1],[74,3],[71,2],[0,1],
- [69,2],[67,1],[64,2],[62,1],[64,4],[0,2],
- [64,2],[67,1],[69,3],[71,2],[69,1],[67,2],[0,1],
- [62,2],[64,1],[67,2],[71,1],[69,4],[0,2],
- [74,3],[71,2],[69,1],[67,2],[64,1],[62,2],[0,1],
- [64,2],[69,1],[67,5],[0,4]]
- let index=0,at=now+.04
- function schedule(){
-  at=Math.max(at,ctx.currentTime+.015)
-  while(at<ctx.currentTime+.6){
-   const [key,beats]=melody[index++%melody.length],t=at,d=beats*.42
-   at+=d
-   if(!key)continue
-   const f=440*2**((key-69)/12),o=ctx.createOscillator(),g=ctx.createGain()
-   o.setPeriodicWave(wave);o.frequency.value=f
-   o.detune.setValueAtTime(-13,t);o.detune.linearRampToValueAtTime(0,t+.09)
-   const vib=ctx.createOscillator(),depth=ctx.createGain()
-   vib.frequency.value=4.8;depth.gain.setValueAtTime(0,t);depth.gain.linearRampToValueAtTime(6,t+.45)
-   vib.connect(depth).connect(o.detune)
-   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),breath=ctx.createGain()
-   noise.buffer=air;noise.loop=true;filter.type='bandpass';filter.frequency.value=f*3;filter.Q.value=1.6
-   breath.gain.value=.14;noise.connect(filter).connect(breath).connect(g)
-   o.connect(g);g.connect(bus);g.connect(echo)
-   const level=.019*(key>71?.78:1)
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+.105)
-   g.gain.linearRampToValueAtTime(level*.77,t+d-.13);g.gain.linearRampToValueAtTime(0,t+d+.055)
-   for(const node of [vib,noise,o]){node.start(t);node.stop(t+d+.08)}
-  }
- }
- schedule()
- return setInterval(schedule,130)
+function adventureLoop(){
+ const bus=audio.createGain(), track=new Audio('little-pilot.mp3')
+ soundBus=bus;bus.connect(audio.destination)
+ track.loop=true
+ const gain=audio.createGain();gain.gain.value=.18
+ audio.createMediaElementSource(track).connect(gain).connect(bus)
+ track.play().catch(()=>{if(loop===track)music()})
+ return track
 }
 function music(){
  if(loop){
-  clearInterval(loop);loop=null
+  const track=loop;loop=null;setTimeout(()=>track.pause(),220)
   const old=soundBus,t=audio.currentTime
   old.gain.cancelScheduledValues(t);old.gain.setTargetAtTime(0,t,.035)
   setTimeout(()=>old.disconnect(),250)
  }else{
-  audio??=new AudioContext();audio.resume();loop=fluteLoop()
+  audio??=new AudioContext();audio.resume();loop=adventureLoop()
  }
  sound.setAttribute('aria-pressed',String(!!loop))
  sound.innerHTML=icon('M10 18V5l10-2v13M10 18a4 3 0 1 1-4-3h4m10 1a4 3 0 1 1-4-3h4')+(loop?'Sound on':'Sound off')
