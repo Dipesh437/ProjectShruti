@@ -36,7 +36,7 @@ sound.insertAdjacentHTML('afterbegin',icon('M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-
 function reset(){clearTimeout(timer);move=null;document.onkeydown=null;if(recording?.state==='recording')recording.stop()}
 box.onclose=()=>{box.classList.remove('reading');reset();a.innerHTML=''}
 const btn=(t,f,g=false)=>'<button '+(g?'class=gold ':'')+'onclick="'+f+'">'+t+'</button>',go=i=>btn(names[i],'openPage('+i+')'),scene=t=>'<div class=scene><strong>'+t+'</strong></div>'
-function openPage(i,html=''){if(i===2)return showKeyMessage();reset();if(!box.open)box.showModal();a.innerHTML='<small>∞ &nbsp; PROJECT SHRUTI</small><h2>'+names[i]+'</h2><div id=body></div>';box.scrollTop=0;let b=$('#body')
+function openPage(i,html='',unlocked=false){if(i===2&&!unlocked)return showKeyMessage(()=>openPage(2,'',true));reset();if(!box.open)box.showModal();a.innerHTML='<small>∞ &nbsp; PROJECT SHRUTI</small><h2>'+names[i]+'</h2><div id=body></div>';box.scrollTop=0;let b=$('#body')
 if(html){b.innerHTML=html;return}
 switch(i){
 case 0:story(0,true);break

@@ -129,8 +129,8 @@ function hall(initial=0){
   if(e.key==='ArrowUp')climb(mod(Math.round(pos)))
  }
  addEventListener('keydown',keyboard)
- async function climb(index){
- if(index===1&&!busy){speed=0;goal=pos;salon.querySelector('.extras').hidden=true;showKeyMessage();return}
+ async function climb(index,unlocked=false){
+ if(index===1&&!busy&&!unlocked){speed=0;goal=pos;salon.querySelector('.extras').hidden=true;showKeyMessage(()=>climb(1,true));return}
  if(busy)return
  busy=true;salon.classList.add('busy');salon.querySelector('.extras').hidden=true;$('.tip').textContent=rooms[index]
  const startPos=pos,target=index+4*Math.round((pos-index)/4)
@@ -156,17 +156,33 @@ function hall(initial=0){
  salon.style.transformOrigin=kid.style.left+' 41%'
  await animate(salon,[{transform:'scale(1)'},{transform:'scale(2.4)',opacity:0}],650)
  removeEventListener('keydown',keyboard)
- enterRoom(index)
+ if(index===1&&unlocked)openPage(2,'',true)
+ else enterRoom(index)
  box.addEventListener('close',()=>{hall(index);animate($('#salon'),[{opacity:0},{opacity:1}],350)},{once:true})
  }
 }
 
-function showKeyMessage(){
+function showKeyMessage(onUnlock){
  if($('#keyNote'))return
  const note=document.createElement('dialog')
  note.id='keyNote'
  note.setAttribute('aria-labelledby','keyText')
- note.innerHTML='<p id="keyText">Sorry, the keys of this room is with my Mom</p><button autofocus>OK</button>'
+ note.innerHTML='<p id="keyText">Sorry, the keys of this room is with my Mom</p><input autofocus aria-label="Room key" placeholder="Type the key" autocomplete="off" autocapitalize="off" spellcheck="false" style="background:white;color:#42251c;border:1px solid #d59a45;text-align:center;margin:0 auto 12px;font-size:17px"><button>Close</button>'
+ const key=note.querySelector('input')
+ key.oninput=()=>{
+  if(!note.open||key.value.trim().toLowerCase()!=='mom')return
+  note.close()
+  note.remove()
+  onUnlock()
+ }
+ note.onkeydown=e=>{
+  if(e.target!==key&&/^[mo]$/i.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   e.preventDefault()
+   key.focus()
+   key.value+=e.key
+   key.oninput()
+  }
+ }
  document.body.append(note)
  note.querySelector('button').onclick=()=>note.close()
  note.onclick=e=>{if(e.target===note)note.close()}
